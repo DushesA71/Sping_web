@@ -1,0 +1,30 @@
+### Получить все задачи
+GET http://localhost:8080/api/users
+
+### Получить все задачи
+GET http://localhost:8080/api/users
+
+### Получить задачу по id
+GET http://localhost:8080/api/users/1
+
+### Создать задачу
+POST http://localhost:8080/api/users
+Content-Type: application/json
+
+{
+  "login": "Kai",
+  "email": "koshka@index.ru",
+  "age": 52,
+  "pets": []
+}
+
+### Создать задачу
+POST http://localhost:8080/api/users/users/1/orders/101
+Content-Type: application/json
+
+### Удалить задачу
+DELETE http://localhost:8080/api/users/1
+
+
+GET http://localhost:8080/api/users/1
+
