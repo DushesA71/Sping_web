@@ -1,10 +1,10 @@
 package com.example.demo.service;
 
+import com.example.demo.model.Pet;
 import com.example.demo.repository.UserRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import com.example.demo.model.User;
-import com.example.demo.dto.UserRequest;
-import com.example.demo.dto.UserResponse;
 import java.util.List;
 
 import com.example.demo.exception.UserNotFoundException;
@@ -17,23 +17,29 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
-    public List<UserResponse> getAllUsers(){
-        return userRepository.findAll().stream()
-            .map(UserResponse::toResponse).toList();
+    @Transactional(readOnly = true)
+    public List<User> getAllUsers(){
+        return userRepository.findAll();
     }
 
-    public UserResponse getUserById(Long id){
-        User existingUser = userRepository.findById(id)
-            .orElseThrow(() -> new UserNotFoundException("Задача с id=" + id + " не найдена"));
-        return UserResponse.toResponse(existingUser);
+    @Transactional(readOnly = true)
+    public User getUserById(Long id){
+        return userRepository.findById(id)
+            .orElseThrow(() -> new UserNotFoundException("Пользователь с id=" + id + " не найдена"));
     }
 
-    public UserResponse createUser(UserRequest request)	{
-        User task = request.toEntity(request);
-        User saved = userRepository.save(task);
-        return UserResponse.toResponse(saved);
+    @Transactional
+    public User createUser(User user){
+        return userRepository.save(user);
     }
 
+    @Transactional
+    public User givePetToUser(Long id, Pet pet){
+        User existingUser = getUserById(id);
+        pet.setOwner(existingUser);
+        existingUser.getPets().add(pet);
+        return userRepository.save(existingUser);
+    }
 //    public UserResponse updateUser(Long id, UserRequest request){
 //
 //        User existingUser = userRepository.findById(id)
@@ -56,9 +62,9 @@ public class UserService {
 //        return UserResponse.from(saved);
 //    }
 //
-//    public void deleteUser(Long id){
-//        userRepository.deleteById(id);
-//    }
+    public void deleteUser(Long id){
+        userRepository.deleteById(id);
+    }
 //
 //    public List<UserResponse> getUsersByStatus(UserStatus status){
 //        return userRepository.findByStatus(status).stream()

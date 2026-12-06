@@ -22,6 +22,6 @@ public class User {
     String email;
     @NotNull
     private int age;
-    @OneToMany(mappedBy = "owner")
+    @OneToMany(mappedBy = "owner", cascade = CascadeType.ALL)
     private List<Pet> pets;
 }   

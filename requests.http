@@ -17,6 +17,13 @@ Content-Type: application/json
   "age": 52,
   "pets": []
 }
+### обавить питомца
+PUT http://localhost:8080/api/users/1/pets
+Content-Type: application/json
+
+{
+  "name": "Kai"
+}
 
 ### Создать задачу
 POST http://localhost:8080/api/users/users/1/orders/101
